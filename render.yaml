@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: radhey-seed-billing
+    runtime: node
+    plan: free
+    buildCommand: npm test
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: APP_USER
+        value: admin
+      - key: APP_PASSWORD
+        sync: false

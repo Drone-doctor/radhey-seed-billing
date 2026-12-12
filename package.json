@@ -1,0 +1,13 @@
+{
+  "name": "radhey-seed-billing",
+  "version": "1.0.0",
+  "description": "BUSY-style GST Billing, Seed Inventory & Accounting web app for Radhey Seed Enterprize",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/verify.js"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}

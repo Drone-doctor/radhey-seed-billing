@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Radhey Seed Enterprize — BUSY-Style GST Billing &amp; Accounting</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-box">
+        <div class="brand-logo">RS</div>
+        <div class="brand-text">
+          <div class="brand-name" id="sidebarCompanyName">Radhey Seed Enterprize</div>
+          <div class="brand-sub" id="sidebarFyLabel">FY 2026-27 • GST Billing</div>
+        </div>
+      </div>
+
+      <nav class="nav-scroll">
+        <div class="nav-section">Overview</div>
+        <button class="nav-item active" data-route="dashboard">
+          <span class="nav-icon">📊</span><span>Dashboard</span>
+        </button>
+
+        <div class="nav-section">Transactions</div>
+        <button class="nav-item" data-route="sales-new">
+          <span class="nav-icon">🧾</span><span>Sales Invoice</span><kbd>F8</kbd>
+        </button>
+        <button class="nav-item" data-route="purchase-new">
+          <span class="nav-icon">📦</span><span>Purchase Entry</span><kbd>F9</kbd>
+        </button>
+        <button class="nav-item" data-route="quotation-new">
+          <span class="nav-icon">📋</span><span>Quotation / Challan</span>
+        </button>
+        <button class="nav-item" data-route="returns-new">
+          <span class="nav-icon">↩️</span><span>Credit / Debit Note</span>
+        </button>
+        <button class="nav-item" data-route="accounting-vouchers">
+          <span class="nav-icon">💰</span><span>Receipt / Payment</span><kbd>F5/F6</kbd>
+        </button>
+        <button class="nav-item" data-route="voucher-list">
+          <span class="nav-icon">📑</span><span>All Vouchers / Bills</span>
+        </button>
+
+        <div class="nav-section">Masters &amp; Stock</div>
+        <button class="nav-item" data-route="parties">
+          <span class="nav-icon">👥</span><span>Accounts &amp; Parties</span>
+        </button>
+        <button class="nav-item" data-route="items">
+          <span class="nav-icon">🌾</span><span>Items &amp; Seed Catalog</span>
+        </button>
+        <button class="nav-item" data-route="batches">
+          <span class="nav-icon">🏷️</span><span>Batches, Expiry &amp; Godown</span>
+        </button>
+
+        <div class="nav-section">Display &amp; GST Reports</div>
+        <button class="nav-item" data-route="daybook">
+          <span class="nav-icon">📅</span><span>Day Book</span>
+        </button>
+        <button class="nav-item" data-route="ledger">
+          <span class="nav-icon">📒</span><span>Party Ledger &amp; Udhar</span>
+        </button>
+        <button class="nav-item" data-route="ageing">
+          <span class="nav-icon">⏳</span><span>Outstanding Ageing</span>
+        </button>
+        <button class="nav-item" data-route="stock-report">
+          <span class="nav-icon">📊</span><span>Stock Valuation</span>
+        </button>
+        <button class="nav-item" data-route="gst-reports">
+          <span class="nav-icon">🏛️</span><span>GSTR-1 / 2B / 3B</span>
+        </button>
+
+        <div class="nav-section">Final Accounts</div>
+        <button class="nav-item" data-route="trial-balance">
+          <span class="nav-icon">⚖️</span><span>Trial Balance</span>
+        </button>
+        <button class="nav-item" data-route="pnl">
+          <span class="nav-icon">📈</span><span>Trading &amp; P&amp;L A/c</span>
+        </button>
+        <button class="nav-item" data-route="balance-sheet">
+          <span class="nav-icon">🏦</span><span>Balance Sheet</span>
+        </button>
+
+        <div class="nav-section">Administration</div>
+        <button class="nav-item" data-route="settings">
+          <span class="nav-icon">⚙️</span><span>Company &amp; Backup</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-only" id="menuToggleBtn" title="Toggle Menu">☰</button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Dashboard</h1>
+            <div class="page-sub" id="pageSub">Radhey Seed Enterprize • Accounting, Inventory &amp; GST Suite</div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-primary btn-sm" onclick="App.navigate('sales-new')">+ New Bill (F8)</button>
+          <button class="btn btn-outline btn-sm" onclick="App.navigate('purchase-new')">+ Purchase (F9)</button>
+          <button class="btn btn-outline btn-sm" onclick="App.navigate('accounting-vouchers', { type: 'RECEIPT' })">+ Receipt (F6)</button>
+          <button class="btn btn-outline btn-sm" onclick="App.navigate('accounting-vouchers', { type: 'PAYMENT' })">+ Payment (F5)</button>
+        </div>
+      </header>
+
+      <!-- Shortcut strip (BUSY style) -->
+      <div class="hotkey-bar">
+        <span><strong>Shortcuts:</strong></span>
+        <button class="hotkey-chip" onclick="App.navigate('sales-new')">F8 Sale</button>
+        <button class="hotkey-chip" onclick="App.navigate('purchase-new')">F9 Purchase</button>
+        <button class="hotkey-chip" onclick="App.navigate('accounting-vouchers', { type: 'RECEIPT' })">F6 Receipt</button>
+        <button class="hotkey-chip" onclick="App.navigate('accounting-vouchers', { type: 'PAYMENT' })">F5 Payment</button>
+        <button class="hotkey-chip" onclick="App.navigate('accounting-vouchers', { type: 'CONTRA' })">F4 Contra</button>
+        <button class="hotkey-chip" onclick="App.navigate('accounting-vouchers', { type: 'JOURNAL' })">F7 Journal</button>
+        <button class="hotkey-chip" onclick="App.navigate('ledger')">Alt+L Ledger</button>
+        <button class="hotkey-chip" onclick="App.navigate('gst-reports')">Alt+G GST</button>
+        <span class="gstin-pill" id="topbarGstin">GSTIN: 09AABCR4821M1Z5</span>
+      </div>
+
+      <main class="content-area" id="mainContent">
+        <div class="loading-box">Loading Radhey Seed Enterprize...</div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Reusable Modal -->
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal-card" id="modalCard">
+      <div class="modal-header">
+        <h3 id="modalTitle">Modal</h3>
+        <button class="icon-btn" id="modalCloseBtn">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Print Area (A4 Invoice / 80mm Thermal Receipt) -->
+  <div id="printContainer" class="print-only"></div>
+
+  <!-- Toast Stack -->
+  <div id="toastStack" class="toast-stack"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/views/print.js"></script>
+  <script src="/js/views/dashboard.js"></script>
+  <script src="/js/views/vouchers.js"></script>
+  <script src="/js/views/masters.js"></script>
+  <script src="/js/views/reports.js"></script>
+  <script src="/js/views/settings.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
